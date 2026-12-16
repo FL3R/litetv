@@ -1,11 +1,24 @@
 function showPlayerStatus(msg, spinning = true, showActions = false) {
-  el.playerStatusText.textContent = msg;
-  el.playerSpinner.classList.toggle('hidden', !spinning);
+  if (el.playerStatusText) el.playerStatusText.textContent = msg;
+  el.playerSpinner?.classList.toggle('hidden', !spinning);
+
   const canAct = showActions && state.channels.length > 0;
-  el.playerStatusActions.classList.toggle('hidden', !canAct);
-  el.playerStatus.classList.remove('hidden');
-  el.playerStatus.classList.toggle('passthrough', !canAct);
+  if (el.playerStatusActions) {
+    el.playerStatusActions.classList.toggle('hidden', !canAct);
+  } else {
+    el.btnErrorNextChannel?.classList.toggle('hidden', !canAct);
+  }
+
+  el.playerStatus?.classList.remove('hidden');
+  el.playerStatus?.classList.toggle('passthrough', !canAct);
 }
+
+function hidePlayerStatus() {
+  el.playerStatus?.classList.add('hidden');
+  el.playerStatus?.classList.add('passthrough');
+  el.playerStatusActions?.classList.add('hidden');
+}
+
 
 function hidePlayerStatus() {
   el.playerStatus.classList.add('hidden');

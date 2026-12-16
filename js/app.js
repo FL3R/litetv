@@ -28,6 +28,9 @@ const el = {
   playerStatus: document.getElementById('playerStatus'),
   playerSpinner: document.getElementById('playerSpinner'),
   playerStatusText: document.getElementById('playerStatusText'),
+  playerStatusActions: document.getElementById('playerStatusActions'),
+  btnErrorPrevChannel: document.getElementById('btnErrorPrevChannel'),
+  btnErrorChannelList: document.getElementById('btnErrorChannelList'),
   btnErrorNextChannel: document.getElementById('btnErrorNextChannel'),
   sidebar: document.getElementById('sidebar'),
   categoryBar: document.getElementById('categoryBar'),
@@ -114,7 +117,9 @@ function applyTranslations() {
   el.btnGuideNextCat.textContent = tr.nextCat;
   el.btnCloseGuide.textContent = tr.closeGuide;
   el.osdNextLabel.textContent = tr.nextLabel;
-  el.btnErrorNextChannel.textContent = tr.nextChannelBtn;
+  if (el.btnErrorPrevChannel) el.btnErrorPrevChannel.textContent = tr.prevChannelBtn;
+  if (el.btnErrorChannelList) el.btnErrorChannelList.textContent = tr.channelListBtn;
+  if (el.btnErrorNextChannel) el.btnErrorNextChannel.textContent = tr.nextChannelBtn;
 
   el.tabSettings.textContent = tr.tabSettings;
   el.tabAbout.textContent = tr.tabAbout;
@@ -597,7 +602,27 @@ document.addEventListener('keydown', (e) => {
 el.video.addEventListener('playing', hidePlayerStatus);
 el.video.addEventListener('waiting', () => showPlayerStatus(t().buffering, true, false));
 el.video.addEventListener('error', () => showPlayerStatus(t().streamError, false, true));
-el.btnErrorNextChannel.addEventListener('click', () => stepChannel(1));
+
+if (el.btnErrorPrevChannel) {
+  el.btnErrorPrevChannel.addEventListener('click', () => {
+    hidePlayerStatus();
+    stepChannel(-1);
+  });
+}
+
+if (el.btnErrorChannelList) {
+  el.btnErrorChannelList.addEventListener('click', () => {
+    hidePlayerStatus();
+    toggleSidebar(true);
+  });
+}
+
+if (el.btnErrorNextChannel) {
+  el.btnErrorNextChannel.addEventListener('click', () => {
+    hidePlayerStatus();
+    stepChannel(1);
+  });
+}
 
 el.searchInput.addEventListener('input', (e) => {
   state.searchQuery = e.target.value;
