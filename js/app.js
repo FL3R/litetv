@@ -1,5 +1,5 @@
 const GITHUB_URL = 'https://github.com/FL3R';
-const PAYPAL_URL = 'https://www.paypal.com/donate';
+const PAYPAL_URL = 'https://www.paypal.me/FL3R';
 
 const state = {
   lang: detectInitialLang(),
