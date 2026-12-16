@@ -119,7 +119,7 @@ const I18N = {
     settingsCacheNote: 'Playlists and EPG data are stored locally (IndexedDB) and refreshed automatically every 24 hours.',
     btnClearSources: 'Clear',
     btnSaveSettings: 'Save and load',
-    aboutDesc: 'Lightweight IPTV player built for mouse and remote control across browser, desktop, and Android TV without UI dependencies or extra clutter. Developed by Armando ''FL3R Fiore''.',
+    aboutDesc: 'Lightweight IPTV player built for mouse and remote control across browser, desktop, and Android TV without UI dependencies or extra clutter. Developed by Armando "FL3R" Fiore.',
     aboutSourcesTitle: 'Disclaimer & External Sources',
     aboutSourcesBody: 'LiteTV is a technical media player only and does not include, host, or provide IPTV playlists, channels, or video streams. Users are fully and solely responsible for the links they add, their security, and the legality of their sources. The author and the application assume zero liability.',
     aboutControlsTitle: 'Quick controls',
