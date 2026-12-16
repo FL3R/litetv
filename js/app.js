@@ -394,7 +394,7 @@ function renderChannelList() {
       <div class="ch-logo-box">
         ${
           safeLogo
-            ? `<img src="${escapeHtml(safeLogo)}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            ? `<img src="${escapeHtml(safeLogo)}" alt="" width="32" height="32" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                <span class="ch-logo-fallback" style="display:none">${safeShort}</span>`
             : `<span class="ch-logo-fallback">${safeShort}</span>`
         }

@@ -440,9 +440,27 @@ html, body {
 }
 
 .ch-logo-box img {
-  max-width: 100%;
-  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
+}
+
+.guide-ch-logo img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.prog-thumb {
+  width: 56px;
+  height: 42px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #020617;
+  border: 1px solid #1e293b;
+  flex-shrink: 0;
 }
 
 .ch-logo-fallback {
@@ -704,12 +722,6 @@ html, body {
   flex-shrink: 0;
 }
 
-.guide-ch-logo img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
 .guide-ch-meta {
   min-width: 0;
   flex: 1;
@@ -777,16 +789,6 @@ html, body {
   border-color: rgba(56, 189, 248, 0.55);
   min-width: 255px;
   max-width: 340px;
-}
-
-.prog-thumb {
-  width: 56px;
-  height: 42px;
-  border-radius: 8px;
-  object-fit: cover;
-  background: #020617;
-  border: 1px solid #1e293b;
-  flex-shrink: 0;
 }
 
 .prog-slot-body {
@@ -1210,4 +1212,17 @@ html, body {
   letter-spacing: 0.05em;
   color: var(--text-muted);
   margin-bottom: 6px;
+}
+.status-actions {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  pointer-events: auto;
+}
+
+#btnErrorNextChannel {
+  margin-top: 0;
 }

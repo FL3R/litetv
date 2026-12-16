@@ -52,7 +52,7 @@ function renderProgSlot(prog, kind, nowMs) {
     <div class="prog-slot ${kind}">
       ${
         safeIcon
-          ? `<img src="${escapeHtml(safeIcon)}" alt="" loading="lazy" class="prog-thumb" onerror="this.remove()" />`
+          ? `<img src="${escapeHtml(safeIcon)}" alt="" width="56" height="42" loading="lazy" class="prog-thumb" onerror="this.remove()" />`
           : ''
       }
       <div class="prog-slot-body">
@@ -104,7 +104,7 @@ function renderGuide() {
         <div class="guide-ch-logo">
           ${
             safeLogo
-              ? `<img src="${escapeHtml(safeLogo)}" alt="" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              ? `<img src="${escapeHtml(safeLogo)}" alt="" width="32" height="32" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                  <span class="ch-logo-fallback" style="display:none">${safeShort}</span>`
               : `<span class="ch-logo-fallback">${safeShort}</span>`
           }
