@@ -1,8 +1,32 @@
+# Dipendenze Node / npm
 node_modules/
-dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Artefatti di build Rust / Tauri
 src-tauri/target/
-android/.gradle/
-android/app/build/
+src-tauri/gen/
+
+# Cartella isolata dei file web usata per la build Tauri
+www/
+dist-web/
+
+# File locali / cache / log
 *.log
-.DS_Store
+.cache/
+.tmp/
+*.tmp
+
+# Windows / editor
 Thumbs.db
+ehthumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
