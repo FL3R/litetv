@@ -6,8 +6,9 @@ yarn-error.log*
 pnpm-debug.log*
 
 # Artefatti di build Rust / Tauri
-src-tauri/target/
-src-tauri/gen/
+src-tauri/
+package-lock.json
+package.json
 
 # Cartella isolata dei file web usata per la build Tauri
 www/
