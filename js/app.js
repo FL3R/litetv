@@ -183,6 +183,29 @@ async function smartFetch(url, asArrayBuffer = false) {
   const safeUrl = sanitizeUrl(url);
   if (!safeUrl) throw new Error('Invalid URL');
 
+  const isTauri = Boolean(window.__TAURI_INTERNALS__);
+
+  if (isTauri) {
+    const { fetch: tauriFetch } = await import('@tauri-apps/plugin-http');
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+
+    try {
+      const res = await tauriFetch(safeUrl, {
+        method: 'GET',
+        signal: controller.signal
+      });
+      clearTimeout(timeout);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} su ${safeUrl}`);
+      }
+      return asArrayBuffer ? await res.arrayBuffer() : await res.text();
+    } catch (err) {
+      clearTimeout(timeout);
+      throw err;
+    }
+  }
+
   const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
   const candidates = isLocalHost
     ? [safeUrl, `/proxy?url=${encodeURIComponent(safeUrl)}`]
