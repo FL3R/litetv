@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="LiteTV logo">
+  <defs>
+    <linearGradient id="litetvGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="10" width="52" height="36" rx="8" ry="8" fill="url(#litetvGrad)" />
+  <polygon points="27,20 41,28 27,36" fill="#ffffff" />
+  <rect x="22" y="51" width="20" height="4" rx="2" fill="url(#litetvGrad)" />
+</svg>

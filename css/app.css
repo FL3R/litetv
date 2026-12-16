@@ -68,8 +68,6 @@ html, body {
 
 .tv-focus:focus {
   outline: none;
-  box-shadow: 0 0 0 3px var(--accent), 0 10px 25px -5px rgba(56, 189, 248, 0.35);
-  transform: scale(1.012);
   background-color: var(--bg-card-hover);
 }
 
@@ -124,13 +122,12 @@ html, body {
 }
 
 #btnErrorNextChannel {
-  margin-top: 20px;
-  padding: 10px 20px;
-  border-radius: 16px;
+  padding: 8px 14px;
+  border-radius: 12px;
   background: #1e293b;
-  border: 1px solid #475569;
-  color: #fff;
-  font-size: 14px;
+  border: none;
+  color: #e2e8f0;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -937,6 +934,7 @@ html, body {
   background: #1e293b;
   color: #cbd5e1;
   white-space: nowrap;
+  margin-left: auto;
 }
 
 .osd-now-line {
